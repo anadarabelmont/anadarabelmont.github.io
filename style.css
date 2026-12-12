@@ -152,3 +152,13 @@ footer {
   .site-header nav { gap: 0.9rem; font-size: 0.95rem; }
   .hero { min-height: 70vh; padding: 4rem 5vw; }
 }
+
+.brand { margin-bottom: 5rem; }
+.brand h3 {
+  font-family: var(--serif-title);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
