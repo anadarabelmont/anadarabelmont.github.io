@@ -74,6 +74,21 @@ export default function ProjectPage() {
         </motion.div>
       )}
 
+      {project.video && (
+        <motion.div {...fadeUp(0.2)} className="mt-12 md:mt-14">
+          <video
+            src={project.video}
+            poster={project.videoPoster}
+            controls
+            playsInline
+            preload="metadata"
+            className="block h-auto w-full bg-line/40"
+          >
+            Seu navegador não suporta vídeo.
+          </video>
+        </motion.div>
+      )}
+
       {project.sections?.map((section, index) => (
         <motion.section key={index} {...fadeUp(0.3)} className="mt-14 max-w-2xl md:mt-16">
           <h2 className="font-title text-2xl md:text-3xl">{section.title}</h2>

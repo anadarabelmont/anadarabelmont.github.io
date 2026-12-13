@@ -11,6 +11,8 @@
 //   height       altura real do GIF em px
 //   description  (opcional) lista de parágrafos da introdução
 //   sections     (opcional) blocos com título, parágrafos e/ou itens
+//   video        (opcional) vídeo MP4 em public/tech/, mostrado com controles na página
+//   videoPoster  (opcional) imagem de capa do vídeo, em public/tech/
 //   link         (opcional) botão "Ver projeto"
 //   gallery      (opcional) imagens extras: [{ src, alt }]
 //   comingSoon   (opcional) true: mostra o botão "Em breve", sem página nem GIF
@@ -26,6 +28,7 @@ export const techProjects = [
     previewAlt: 'Prévia do PDI - Painel de Implantações',
     width: 960,
     height: 456,
+    video: '/tech/pdi-demo.mp4',
     description: [
       'Painel criado com o objetivo de resolver quatro grandes problemas que encontrei enquanto implantadora de sistemas: a falta de centralização das informações, a falta de rastreamento do projeto, cuidado com prazos e gestão de múltiplos projetos simultâneos. O meu objetivo é centralizar tudo em um portal só.',
     ],
