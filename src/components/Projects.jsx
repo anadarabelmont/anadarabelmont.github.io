@@ -19,7 +19,7 @@ export default function Projects() {
 
   return (
     <section id="projetos" className="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
-      <div role="tablist" aria-label="Áreas de projetos" className="mb-10 flex gap-8">
+      <div role="tablist" aria-label="Áreas de projetos" className="mb-10 flex gap-10 border-b border-line md:gap-14">
         {TABS.map((item) => {
           const active = tab === item.id;
           return (
@@ -29,11 +29,11 @@ export default function Projects() {
               role="tab"
               aria-selected={active}
               onClick={() => selectTab(item.id)}
-              className={`font-title text-sm uppercase tracking-[0.32em] transition-colors duration-300 ${
+              className={`font-title text-2xl uppercase tracking-[0.18em] transition-colors duration-300 md:text-4xl ${
                 active ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
-              <span className={`inline-block pb-2 ${active ? 'border-b border-ink' : 'border-b border-transparent'}`}>
+              <span className={`inline-block pb-2 ${active ? 'border-b-2 border-ink' : 'border-b-2 border-transparent'}`}>
                 {item.label}
               </span>
             </button>
