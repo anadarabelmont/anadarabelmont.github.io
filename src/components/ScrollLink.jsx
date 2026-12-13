@@ -1,7 +1,8 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 
-// Link para uma seção da página inicial (ex: "projetos"). Se o usuário estiver
-// numa página de projeto, volta para a inicial e rola até a seção.
+// Link para uma seção da página inicial (ex: "projetos").
+// Na página inicial, rola até a seção. Em outra página, volta para a inicial
+// e a própria Home rola até a seção depois de montar (ver pages/Home.jsx).
 export default function ScrollLink({ to, children, ...rest }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -13,8 +14,7 @@ export default function ScrollLink({ to, children, ...rest }) {
   const handleClick = (event) => {
     event.preventDefault();
     if (location.pathname !== '/') {
-      navigate('/');
-      window.setTimeout(scrollToSection, 150);
+      navigate('/', { state: { scrollTo: to } });
     } else {
       scrollToSection();
     }
