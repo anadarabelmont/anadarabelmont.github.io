@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 
 // Usa a escolha salva; se não houver, segue o modo do sistema.
 function getInitialTheme() {
@@ -31,7 +30,6 @@ function MoonIcon() {
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState(getInitialTheme);
-  const reduce = useReducedMotion();
   const isDark = theme === 'dark';
 
   useEffect(() => {
@@ -50,17 +48,16 @@ export default function ThemeToggle() {
       aria-checked={isDark}
       aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={`flex h-6 w-10 shrink-0 items-center rounded-full border border-ink/30 p-[2px] md:h-8 md:w-14 md:p-[3px] ${
-        isDark ? 'justify-end' : 'justify-start'
-      }`}
+      className="relative h-6 w-10 shrink-0 rounded-full border border-ink/30 md:h-8 md:w-14"
     >
-      <motion.span
-        layout
-        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 34 }}
-        className="flex h-4 w-4 items-center justify-center rounded-full bg-ink text-paper md:h-6 md:w-6"
+      {/* A bolinha só anda na horizontal (transform em CSS), sem animação de layout. */}
+      <span
+        className={`absolute left-[2px] top-1/2 flex h-4 w-4 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-paper transition-transform duration-500 ease-soft motion-reduce:transition-none md:left-[3px] md:h-6 md:w-6 ${
+          isDark ? 'translate-x-4 md:translate-x-6' : 'translate-x-0'
+        }`}
       >
         {isDark ? <MoonIcon /> : <SunIcon />}
-      </motion.span>
+      </span>
     </button>
   );
 }
