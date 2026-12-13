@@ -16,6 +16,12 @@ export default function ProjectPage() {
     transition: { duration: reduce ? 0 : 0.6, delay: reduce ? 0 : delay, ease: EASE },
   });
 
+  const backLink = (
+    <Link to="/?tab=tech" className="text-sm text-muted transition-colors hover:text-ink">
+      ← Voltar
+    </Link>
+  );
+
   if (!project) {
     return (
       <section className="mx-auto max-w-3xl px-5 py-32 md:px-10">
@@ -27,11 +33,19 @@ export default function ProjectPage() {
     );
   }
 
+  if (project.comingSoon) {
+    return (
+      <section className="mx-auto max-w-3xl px-5 pb-24 pt-8 md:px-10 md:pt-14">
+        {backLink}
+        <h1 className="mt-10 font-title text-[clamp(2.25rem,8vw,5rem)] leading-[1] tracking-tight">{project.title}</h1>
+        <p className="mt-6 text-lg italic text-muted">Em breve.</p>
+      </section>
+    );
+  }
+
   return (
     <article className="mx-auto max-w-5xl px-5 pb-24 pt-8 md:px-10 md:pt-14">
-      <Link to="/?tab=tech" className="text-sm text-muted transition-colors hover:text-ink">
-        ← Voltar
-      </Link>
+      {backLink}
 
       <motion.div layoutId={`preview-${project.slug}`} className="mt-8 overflow-hidden bg-line/40">
         <img
@@ -45,21 +59,56 @@ export default function ProjectPage() {
 
       <motion.header {...fadeUp(0.15)} className="mt-10 md:mt-14">
         <h1 className="font-title text-[clamp(2.25rem,8vw,5rem)] leading-[1] tracking-tight">{project.title}</h1>
-        <p className="mt-4 text-sm italic text-muted">
-          {[project.year, ...(project.stack ?? [])].filter(Boolean).join(' · ')}
-        </p>
+        {[project.year, ...(project.stack ?? [])].filter(Boolean).length > 0 && (
+          <p className="mt-4 text-sm italic text-muted">
+            {[project.year, ...(project.stack ?? [])].filter(Boolean).join(' · ')}
+          </p>
+        )}
       </motion.header>
 
       {project.description?.length > 0 && (
         <motion.div {...fadeUp(0.25)} className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed md:text-xl">
-          {project.description.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          {project.description.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
           ))}
         </motion.div>
       )}
 
+      {project.video && (
+        <motion.div {...fadeUp(0.2)} className="mt-12 md:mt-14">
+          <video
+            src={project.video}
+            poster={project.videoPoster}
+            controls
+            playsInline
+            preload="metadata"
+            className="block h-auto w-full bg-line/40"
+          >
+            Seu navegador não suporta vídeo.
+          </video>
+        </motion.div>
+      )}
+
+      {project.sections?.map((section, index) => (
+        <motion.section key={index} {...fadeUp(0.3)} className="mt-14 max-w-2xl md:mt-16">
+          <h2 className="font-title text-2xl md:text-3xl">{section.title}</h2>
+          {section.paragraphs?.map((paragraph, pIndex) => (
+            <p key={pIndex} className="mt-4 text-lg leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+          {section.items?.length > 0 && (
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+              {section.items.map((item, iIndex) => (
+                <li key={iIndex}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </motion.section>
+      ))}
+
       {project.link && (
-        <motion.div {...fadeUp(0.3)} className="mt-10">
+        <motion.div {...fadeUp(0.35)} className="mt-14">
           <a
             href={project.link}
             target="_blank"
