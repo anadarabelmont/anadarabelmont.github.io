@@ -1,10 +1,27 @@
 @import "tailwindcss";
 
+/* Cores em variáveis: o modo escuro troca só os valores abaixo. */
+:root {
+  --paper: #f0f0e5;
+  --ink: #1d1d1b;
+  --muted: #6b6b63;
+  --line: #d9d9cc;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #161613;
+  --ink: #ecebe2;
+  --muted: #9d9d92;
+  --line: #3a3a34;
+  color-scheme: dark;
+}
+
 @theme {
-  --color-paper: #f0f0e5;
-  --color-ink: #1d1d1b;
-  --color-muted: #6b6b63;
-  --color-line: #d9d9cc;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
 
   --font-body: "Cardo", Georgia, serif;
   --font-title: "Bodoni Moda", "Didot", serif;
