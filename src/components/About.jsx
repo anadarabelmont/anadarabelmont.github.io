@@ -4,7 +4,7 @@ export default function About() {
       <h2 className="mb-8 font-title text-sm uppercase tracking-[0.32em] text-muted">Sobre</h2>
       <p className="max-w-2xl text-xl leading-relaxed md:text-2xl">
         Sou Anadara Belmont Zanin, trabalho na área da tecnologia e design. Estes são alguns dos meus
-        trabalhos na área do design, feitos entre 2023 e 2025.
+        trabalhos e projetos, feitos desde 2023.
       </p>
     </section>
   );
