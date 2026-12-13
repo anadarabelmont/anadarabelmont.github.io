@@ -33,7 +33,7 @@ export default function ProjectSection({ name, items, isOpen, onToggle }) {
           style={{ scrollMarginTop: '5.5rem' }}
           className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left md:py-8"
         >
-          <span className="font-title text-[clamp(1.75rem,6vw,3.25rem)] leading-tight transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-x-2 md:group-hover:translate-x-3">
+          <span className="font-title text-[clamp(1.4rem,5vw,2.6rem)] leading-tight transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-x-2 md:group-hover:translate-x-3">
             {name}
           </span>
           <span
