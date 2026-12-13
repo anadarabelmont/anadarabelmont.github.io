@@ -1,24 +1,40 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Projects from './components/Projects.jsx';
-import About from './components/About.jsx';
-import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
+import Home from './pages/Home.jsx';
+import ProjectPage from './pages/ProjectPage.jsx';
+
+const EASE = [0.22, 0.61, 0.36, 1];
 
 export default function App() {
-  // Apenas uma marca aberta por vez: abrir uma fecha a anterior.
-  const [openId, setOpenId] = useState(null);
+  const location = useLocation();
+  const reduce = useReducedMotion();
+
+  // Ao trocar de página, começa do topo.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
 
   return (
     <>
       <Header />
-      <main>
-        <Hero />
-        <Projects openId={openId} onToggle={setOpenId} />
-        <About />
-        <Contact />
-      </main>
+      <AnimatePresence initial={false}>
+        <motion.main
+          key={location.pathname}
+          initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduce ? 0 : -10 }}
+          transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
+        >
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/projeto/:slug" element={<ProjectPage />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </motion.main>
+      </AnimatePresence>
       <Footer />
     </>
   );

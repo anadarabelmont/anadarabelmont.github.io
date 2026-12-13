@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import ScrollLink from './ScrollLink.jsx';
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -20,13 +21,13 @@ export default function Hero() {
         Anadara Belmont Zanin
       </motion.h1>
       <motion.div {...fade(0.25)} className="mt-10">
-        <a
-          href="#projetos"
+        <ScrollLink
+          to="projetos"
           className="inline-flex items-center gap-3 border-b border-ink pb-1 text-base transition-opacity hover:opacity-60"
         >
           Ver projetos
           <span aria-hidden="true">↓</span>
-        </a>
+        </ScrollLink>
       </motion.div>
     </section>
   );
