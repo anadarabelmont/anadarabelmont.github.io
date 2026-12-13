@@ -69,7 +69,7 @@ export default function ProjectPage() {
       {project.description?.length > 0 && (
         <motion.div {...fadeUp(0.25)} className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed md:text-xl">
           {project.description.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
+            <p key={index} className="text-justify hyphens-auto">{paragraph}</p>
           ))}
         </motion.div>
       )}
@@ -93,7 +93,7 @@ export default function ProjectPage() {
         <motion.section key={index} {...fadeUp(0.3)} className="mt-14 max-w-2xl md:mt-16">
           <h2 className="font-title text-2xl md:text-3xl">{section.title}</h2>
           {section.paragraphs?.map((paragraph, pIndex) => (
-            <p key={pIndex} className="mt-4 text-lg leading-relaxed">
+            <p key={pIndex} className="mt-4 text-lg leading-relaxed text-justify hyphens-auto">
               {paragraph}
             </p>
           ))}
