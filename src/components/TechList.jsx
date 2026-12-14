@@ -38,6 +38,7 @@ export default function TechList() {
                 />
               </div>
               <h4 className="mt-4 font-title text-[clamp(1.5rem,4vw,2.25rem)] leading-tight">{project.title}</h4>
+              {project.subtitle && <p className="mt-1 font-title text-lg text-muted">{project.subtitle}</p>}
               {project.stack?.length > 0 && (
                 <p className="mt-1 text-sm italic text-muted">{project.stack.join(' · ')}</p>
               )}
