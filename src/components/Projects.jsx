@@ -3,7 +3,7 @@ import DesignList from './DesignList.jsx';
 import TechList from './TechList.jsx';
 
 // Duas áreas: Design (marcas que expandem) e Tech (botões com GIF de prévia).
-// A aba fica na URL (?tab=tech), então o botão "voltar" do navegador a preserva.
+// A aba fica na URL (?tab=design quando é Design; Tech é o padrão), então o botão "voltar" a preserva.
 const TABS = [
   { id: 'tech', label: 'Tech' }, // TODO: trocar pelo nome definitivo da área
   { id: 'design', label: 'Design' },
@@ -11,10 +11,10 @@ const TABS = [
 
 export default function Projects() {
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'tech' ? 'tech' : 'design';
+  const tab = params.get('tab') === 'design' ? 'design' : 'tech';
 
   const selectTab = (id) => {
-    setParams(id === 'design' ? {} : { tab: id }, { replace: true });
+    setParams(id === 'tech' ? {} : { tab: id }, { replace: true });
   };
 
   return (
