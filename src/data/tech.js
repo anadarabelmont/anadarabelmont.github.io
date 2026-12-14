@@ -3,6 +3,7 @@
 // Campos:
 //   slug         usado na URL: /#/projeto/slug (letras minúsculas, números e hífen)
 //   title        nome exibido
+//   subtitle     (opcional) texto pequeno logo abaixo do título no cartão
 //   stack        (opcional) tecnologias, mostradas abaixo do título
 //   year         (opcional) ano
 //   preview      GIF de prévia em public/tech/ (botão da aba Tech)
@@ -90,6 +91,15 @@ export const techProjects = [
   {
     slug: 'landing-page',
     title: 'Landing Page',
-    comingSoon: true,
+    subtitle: 'Verbum',
+    stack: ['Figma', 'React', 'Tailwind CSS'],
+    preview: '/tech/landing-page.gif',
+    previewAlt: 'Prévia da landing page Verbum',
+    width: 640,
+    height: 360,
+    description: [
+      'Landing page criada para a Verbum, uma empresa fictícia de dicção, oratória e argumentação.',
+    ],
+    link: 'https://anadarabelmont.github.io/verbum/',
   },
 ];
