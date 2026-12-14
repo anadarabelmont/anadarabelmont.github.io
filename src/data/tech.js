@@ -3,6 +3,7 @@
 // Campos:
 //   slug         usado na URL: /#/projeto/slug (letras minúsculas, números e hífen)
 //   title        nome exibido
+//   pagePreview (opcional) GIF mostrado só na página do projeto; sem ele, usa preview
 //   subtitle     (opcional) texto pequeno logo abaixo do título no cartão
 //   stack        (opcional) tecnologias, mostradas abaixo do título
 //   year         (opcional) ano
@@ -93,8 +94,9 @@ export const techProjects = [
     title: 'Landing Page',
     subtitle: 'Verbum',
     stack: ['Figma', 'React', 'Tailwind CSS'],
-    preview: '/tech/landing-page.gif',
+    preview: '/tech/baloes.gif',
     previewAlt: 'Prévia da landing page Verbum',
+    pagePreview: '/tech/rolar.gif',
     width: 640,
     height: 360,
     description: [
