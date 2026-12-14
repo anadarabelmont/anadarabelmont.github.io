@@ -5,8 +5,8 @@ import TechList from './TechList.jsx';
 // Duas áreas: Design (marcas que expandem) e Tech (botões com GIF de prévia).
 // A aba fica na URL (?tab=tech), então o botão "voltar" do navegador a preserva.
 const TABS = [
-  { id: 'design', label: 'Design' },
   { id: 'tech', label: 'Tech' }, // TODO: trocar pelo nome definitivo da área
+  { id: 'design', label: 'Design' },
 ];
 
 export default function Projects() {
