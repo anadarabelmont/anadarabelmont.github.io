@@ -3,6 +3,8 @@
 // Campos:
 //   slug         usado na URL: /#/projeto/slug (letras minúsculas, números e hífen)
 //   title        nome exibido
+//   pagePreview (opcional) GIF mostrado só na página do projeto; sem ele, usa preview
+//   pageWidth / pageHeight (opcionais) dimensões do pagePreview; sem eles, usa width / height
 //   subtitle     (opcional) texto pequeno logo abaixo do título no cartão
 //   stack        (opcional) tecnologias, mostradas abaixo do título
 //   year         (opcional) ano
@@ -108,10 +110,13 @@ export const techProjects = [
     title: 'Landing Page',
     subtitle: 'Verbum',
     stack: ['Figma', 'React', 'Tailwind CSS'],
-    preview: '/tech/landing-page.gif',
+    preview: '/tech/baloes.gif',
     previewAlt: 'Prévia da landing page Verbum',
-    width: 640,
-    height: 360,
+    pagePreview: '/tech/rolar.gif',
+    width: 960,
+    height: 734,
+    pageWidth: 960,
+    pageHeight: 602,
     description: [
       'Landing page criada para a Verbum, uma empresa fictícia de dicção, oratória e argumentação.',
     ],

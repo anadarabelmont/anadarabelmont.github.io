@@ -49,10 +49,10 @@ export default function ProjectPage() {
 
       <motion.div layoutId={`preview-${project.slug}`} className="mt-8 overflow-hidden bg-line/40">
         <img
-          src={project.preview}
+          src={project.pagePreview ?? project.preview}
           alt={project.previewAlt ?? project.title}
-          width={project.width}
-          height={project.height}
+          width={project.pagePreview ? (project.pageWidth ?? project.width) : project.width}
+          height={project.pagePreview ? (project.pageHeight ?? project.height) : project.height}
           className="block h-auto w-full"
         />
       </motion.div>
