@@ -51,8 +51,8 @@ export default function ProjectPage() {
         <img
           src={project.pagePreview ?? project.preview}
           alt={project.previewAlt ?? project.title}
-          width={project.width}
-          height={project.height}
+          width={project.pagePreview ? (project.pageWidth ?? project.width) : project.width}
+          height={project.pagePreview ? (project.pageHeight ?? project.height) : project.height}
           className="block h-auto w-full"
         />
       </motion.div>
